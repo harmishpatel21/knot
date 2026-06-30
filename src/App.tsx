@@ -5,6 +5,9 @@ import { AppShell } from '@/components/layout/AppShell'
 import { Login } from '@/pages/auth/Login'
 import { Signup } from '@/pages/auth/Signup'
 import { Dashboard } from '@/pages/Dashboard'
+import { NewRoom } from '@/pages/rooms/NewRoom'
+import { RoomView } from '@/pages/rooms/RoomView'
+import { JoinRoom } from '@/pages/rooms/JoinRoom'
 
 export default function App() {
   useAuthListener()
@@ -14,12 +17,14 @@ export default function App() {
       {/* Public routes */}
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/join/:code" element={<JoinRoom />} />
 
       {/* Protected routes */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          {/* v0.2: room routes added here */}
+          <Route path="/rooms/new" element={<NewRoom />} />
+          <Route path="/room/:roomId" element={<RoomView />} />
         </Route>
       </Route>
 

@@ -233,6 +233,25 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['notification_preferences']['Insert']>
       }
     }
+    Functions: {
+      create_room: {
+        Args: {
+          p_name: string
+          p_theme_id: string
+          p_lifespan_type: string
+          p_expires_at?: string | null
+        }
+        Returns: string
+      }
+      join_room_via_invite: {
+        Args: { p_code: string }
+        Returns: string
+      }
+      get_invite_preview: {
+        Args: { p_code: string }
+        Returns: Json
+      }
+    }
   }
 }
 

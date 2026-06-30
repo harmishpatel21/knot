@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -17,6 +17,8 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 export function Signup() {
+  const [searchParams] = useSearchParams()
+  const nextUrl = searchParams.get('next') ?? '/dashboard'
   const [serverError, setServerError] = useState<string | null>(null)
   const [verifyEmail, setVerifyEmail] = useState(false)
 
@@ -48,7 +50,7 @@ export function Signup() {
           <h1 className="text-2xl font-bold mb-2">Check your email</h1>
           <p className="text-[var(--color-text-muted)]">
             We sent a verification link. Click it to activate your account, then{' '}
-            <Link to="/login" className="text-[var(--color-accent)] hover:underline">
+            <Link to={`/login?next=${encodeURIComponent(nextUrl)}`} className="text-[var(--color-accent)] hover:underline">
               sign in
             </Link>
             .
